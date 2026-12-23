@@ -1,1 +1,585 @@
-[{"id": "S1", "name": "joshwardell/model3dbc", "type": "GitHub", "url": "https://github.com/joshwardell/model3dbc", "path": "Model3CAN.dbc", "lic": "MIT", "note": "主出处；社区逆向工程成果，非特斯拉官方规范；159 报文 / 2752 信号"}, {"id": "S2", "name": "chxrro/teslacan", "type": "GitHub", "url": "https://github.com/chxrro/teslacan", "path": "Model3CAN.dbc", "lic": "MIT", "note": "与 S1 文件逐字节一致（sha256 相同），为镜像/分支；159 报文 / 2752 信号"}, {"id": "S3", "name": "colinm-sys/tesla-can-boost", "type": "GitHub", "url": "https://github.com/colinm-sys/tesla-can-boost", "path": "dbc/Model3CAN.dbc", "lic": "未声明（GitHub API 返回 NOASSERTION）", "note": "基于 model3dbc 衍生；159 报文 / 2752 信号；与 S1 相比部分信号定义有改动，见差异标注"}, {"id": "S4", "name": "onyx-m2/onyx-m2-dbc", "type": "GitHub", "url": "https://github.com/onyx-m2/onyx-m2-dbc", "path": "tesla_model3.dbc", "lic": "未知（仓库未提供可识别的 LICENSE）", "note": "Onyx M2 项目 DBC；命名体系与 model3dbc 不同（如 DI_bmsRequest）；cantools 严格解析失败（UTC_unixTime 信号越界），已用宽松解析提取；316 报文 / 8484 信号；第二轮已做位字段审计，问题信号行见信号汇总表“位字段待确认/待确认”标注"}, {"id": "S5", "name": "adminius/tesla-can-dbc", "type": "GitHub", "url": "https://github.com/adminius/tesla-can-dbc", "path": "tesla_model3.dbc", "lic": "未知", "note": "与 S4 文件逐字节一致（sha256 相同），为镜像；README 声明动态加载地址为 onyx-m2 原仓库"}, {"id": "S6", "name": "thezim/DBCTools", "type": "GitHub", "url": "https://github.com/thezim/DBCTools", "path": "Samples/tesla_model3.dbc", "lic": "未知（GitHub API 查询返回 404，无 LICENSE 文件）", "note": "cantools 严格解析失败（EPAS3P_sysStatus 信号重叠），已用宽松解析提取；348 报文 / 7924 信号；含 Model S/X 时代 EPAS 等信号，需注意适用车型"}, {"id": "S7", "name": "commaai/opendbc", "type": "GitHub", "url": "https://github.com/commaai/opendbc", "path": "opendbc/dbc/tesla_model3_vehicle.dbc", "lic": "MIT", "note": "openpilot 实际使用的子集（车辆总线相关）；11 报文 / 209 信号"}, {"id": "S8", "name": "commaai/opendbc", "type": "GitHub", "url": "https://github.com/commaai/opendbc", "path": "opendbc/dbc/tesla_model3_party.dbc", "lic": "MIT", "note": "party CAN（第三方/附加总线）相关子集；23 报文 / 264 信号"}, {"id": "F1", "name": "Model 3 CAN IDs and payload（社区电子表格）", "type": "社区电子表格/Wiki", "url": "https://docs.google.com/spreadsheets/d/1ijvNE4lU9Xoruvcg5AhUNLKr7xYyHcxa8YSkTxAERUw/edit#gid=0", "path": "—", "lic": "不适用", "note": "社区整理的 CAN ID 与字节级载荷描述（265 行）；表头明确警告已过时、以 DBC 为准；经 iDoka/awesome-automotive-can-id 收录发现"}, {"id": "F2", "name": "Racelogic Vehicle CAN Database（Tesla Model 3 PDF）", "type": "厂商文档", "url": "https://www.racelogic.co.uk/_downloads/vbox/Vehicles/Other/Docs/Tesla-Model%203.pdf", "path": "—", "lic": "版权归 Racelogic 所有", "note": "仅列出 22 个可用信号名与单位，未提供 CAN ID/位定义；已收录信号名，位字段标注未知"}, {"id": "F3", "name": "Tesla Motors Club 论坛（Scan My Tesla 帖）", "type": "论坛", "url": "https://teslamotorsclub.com/tmc/threads/scan-my-tesla-a-canbus-reader-for-android.112636/page-30", "path": "—", "lic": "不适用", "note": "单条帖子实测观测值（2020 款 Model 3 长续航 BMS_nominalFullPackEnergy≈77.8 kWh，Scan My Tesla 作者 amund7）；非位定义，仅作参考"}, {"id": "F4", "name": "CSDN 博客（model3dbc 教程，两篇）", "type": "博客", "url": "https://blog.csdn.net/gitblog_00039/article/details/153916135", "path": "—", "lic": "不适用", "note": "内容为 AI 生成的 model3dbc 使用教程，无独立信号定义，未纳入汇总表；另一篇：https://blog.csdn.net/gitblog_00578/article/details/156041884"}, {"id": "F5", "name": "Tesla Owners Online 论坛（Diagnostic port and data access mega-thread）", "type": "论坛", "url": "https://teslaownersonline.com/threads/diagnostic-port-and-data-access.7502/", "path": "—", "lic": "不适用", "note": "社区主要的 CAN 解码讨论帖（2200+ 回帖），S4/S5 出处 README 明确致谢该帖；本轮页面直接抓取失败，ID 723(UI_solarData)7 个信号的定义引自该帖 page-105 post-349702（经由 GitHub issue 转引），与 S1 定义完全一致；帖内其余内容待第三轮用登录态浏览器补充抓取"}, {"id": "S9", "name": "wxfmiiot/onyx-m2-dbc", "type": "GitHub", "url": "https://github.com/wxfmiiot/onyx-m2-dbc", "path": "tesla_model3.dbc", "lic": "未知（上游 onyx-m2 无 license 文件）", "note": "第三轮新增；fork/mirror，逐字节与 S4 一致，无独立新定义；README 仍引用上游 onyx raw URL"}, {"id": "S10", "name": "hqs17017301634-max/onyx-m2-dbc", "type": "GitHub", "url": "https://github.com/hqs17017301634-max/onyx-m2-dbc", "path": "tesla_model3.dbc", "lic": "未知（上游 onyx-m2 无 license 文件）", "note": "第三轮新增；fork/mirror，逐字节与 S4 一致，无独立新定义"}, {"id": "S11", "name": "peach-cn/model3dbc", "type": "GitHub", "url": "https://github.com/peach-cn/model3dbc", "path": "Model3CAN.dbc", "lic": "未知（fork 自 joshwardell/model3dbc，上游为 MIT；README 明确提示下载 Josh Wardell 最新版本）", "note": "第三轮新增；镜像/fork，逐字节与 S1 一致，无独立新定义；默认分支为 master"}, {"id": "S13", "name": "hakugyomyon/model3-can-bus-simulation", "type": "GitHub", "url": "https://github.com/hakugyomyon/model3-can-bus-simulation", "path": "CANdb/Model3_Battery.dbc, CANdb/Model3_Drive.dbc, CANdb/Model3_Thermal.dbc（README 曾误写为 Model3/CANdb，实际根目录为 CANdb）", "lic": "未知（仓库无 LICENSE 文件）", "note": "第三轮新增；派生子集：与 S1 对比，Battery 304/304 信号定义完全一致；Thermal 382/382 完全一致；Drive 475/487 数值一致，另 12 个仅因科学记数法文本（2e-05 vs 2E-005）被脚本判差、语义相同。节点接收者有更改。非独立原创 wire-format 定义。"}, {"id": "S14", "name": "talas9/tesla_can_signals", "type": "GitHub", "url": "https://github.com/talas9/tesla_can_signals", "path": "Model3/Model3_ETH.compact.json, ModelY/ModelY_ETH.compact.json（JSON 信号数据库，非 .dbc）", "lic": "未知（仓库无 LICENSE 文件；README 仅一句话）", "note": "第三轮新增；实质性新来源。与 S1 对比：148 个 message ID 中 35 个在 S1，113 个不在 S1；共享 ID 中 52 个信号定义完全一致、22 个同名信号 wire-format 有差异、33 个 talas9 信号名不在 S1 对应 message。每信号含 start_position/width/endianness/signedness/scale/offset/min/max/units/enum/cycle time/sender/receiver。版本 3.1.2，ETH 500kbps。Model3 与 ModelY 两个文件除 product 字段外信号内容完全相"}, {"id": "S15", "name": "mikegapinski/tesla-can-explorer", "type": "GitHub", "url": "https://github.com/mikegapinski/tesla-can-explorer", "path": "data/can_frames_decoded_all_values_mcu3.json（数据文件实际经 onemiless/tesla-can-explorer 镜像下载；mikegapinski 仓库 raw 暂返回 404）", "lic": "0BSD（repo README 声明；镜像未改 license）", "note": "第三轮新增；实质性新来源：Model 3 / firmware 2026.2 / MCU3(AMD) 的 MCU 固件 libQtCarCANData.so / libQtCarVAPI.so 逆向信号字典，577 frames、40,484 signals、62,007 enum value rows。只提供帧→信号名与枚举标签映射，无 bit position/scale/offset。与 S1/S4/S6 的 406 个已知 ID 对比：296 个 ID 重叠（含 11,754 个信号名），281 个 ID 全新。全部帧 bus_name 标注为 ETH。全部信号名已提取为同目录 vapi_mcu3"}, {"id": "S16", "name": "tuncasoftbildik/tesla-can-mod", "type": "GitHub", "url": "https://github.com/tuncasoftbildik/tesla-can-mod", "path": "TESLA_CAN_STEERING_REFERENCE.md, TESLA_CAN_BATTERY_REFERENCE.md（参考文档，非 DBC）", "lic": "MIT", "note": "第三轮新增；二次汇编文档，明确汇编自 S1/S4/论坛/逆向；含可提取的位级定义：转向参考 16 条（0x101/0x370/0x214/0x488）、电池参考 72 条（0x132/0x292/0x332/0x312/0x212/0x352/0x33A/0x082/0x2D2/0x252/0x2B2/0x3D2/0x3F2/0x20A/0x232/0x204/0x13D/0x29D）。已写入 en_community.json。"}, {"id": "S17", "name": "hypery11/flipper-tesla-fsd", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd", "path": "enhauto-re/CAN_DICTIONARY.md, enhauto-re/COMMANDER_VS_TESLAMOD.md, HARDWARE.md, commit 796545d ENHAUTO.md（文档+代码，非 DBC）", "lic": "GPLv3", "note": "第三轮新增；zilviaimbalanced664/flipper-tesla-fsd 的活跃 fork（上游 hypery11 账号被封后转移到此 fork）。commit 796545d 的 signal parser 含 6 个位级解码（0x257/0x370/0x145/0x101）；COMMANDER_VS_TESLAMOD.md 含 17 个 CAN 动作映射（0x3FD/0x3F8/0x370/0x399/0x3F5/0x229/0x082/0x318/0x343/0x102/0x101/0x2D2，多数位映射未完全确认）；HARDWARE.md 含 11 个实测 Party CAN 帧（X"}, {"id": "S18", "name": "damienmaguire/Tesla-Model-3-Charger", "type": "GitHub", "url": "https://github.com/damienmaguire/Tesla-Model-3-Charger", "path": "Software/M3_PCS_V6.ino（Arduino 代码，非 DBC）", "lic": "MIT", "note": "第三轮新增；Model 3 PCS 充电机实车逆向代码：0x264（AClim/ACpwr/ACvolts/ACamps）、0x224（DCDCamps）、0x2C4 mux6（HVvolts/LVvolts）、0x108（HV on/off 请求）、0x212（BMS ready 固定 payload）、0x22A（DCDC 启动）。信号名为代码变量名，非 Tesla 官方命名。已写入 en_community.json。"}, {"id": "S12", "name": "sherpatch/cartilage-car-hacking-lab", "type": "GitHub", "url": "https://github.com/sherpatch/cartilage-car-hacking-lab", "path": "third_party/tesla_model3dbc/Model3CAN.dbc（vendored）+ docs/TESLA_CAN_PROFILE.md", "lic": "MIT（vendored 上游 joshwardell/model3dbc；仓库内保留原 LICENSE 文本）", "note": "第三轮新增；vendored S1，无独立新定义。TESLA_CAN_PROFILE.md 提供佐证性工程说明：0x257/0x118 的加法校验和算法（checksum = (id_low + id_high + sum(payload 除 checksum 字节)) & 0xFF）、DBC 标注的发送方/总线标签、GenMsgCycleTime（0x118=10ms、0x129=10ms、0x257=20ms、0x212=100ms、0x292=100ms）与 openDBC 交叉验证结论。第一轮已记录为 vendored S1。"}, {"id": "F6", "name": "OpenInverter 论坛（Tesla Model 3 Battery Hacking）", "type": "论坛", "url": "https://openinverter.org/forum/", "path": "—", "lic": "不适用", "note": "第三轮新增；英文论坛实测帖 4 条信号含义"}, {"id": "J1", "name": "flipper-tesla-fsd HARDWARE.md（hypery11）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/HEAD/HARDWARE.md", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 社区开源项目 flipper-tesla-fsd 在 Model Y Juniper RWD（2025，固件 2026.14.3）上双 CAN 实测：0x370 以 EPAS3P_sysStatus 名称出现（100 Hz），而非老款 DBC 中的 EPAS3S_sysStatus；且 0x370 仅出现在 Chassis CAN / 网关转发的 bus 6 拷贝中，在 Vehicle CAN（X179 9/10）上 60 秒内 20,760 帧中 0 帧出现。报文名与老款定义不同。"}, {"id": "J2", "name": "flipper-tesla-fsd issue #100 及 README（hypery11）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/100", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 社区开源项目 flipper-tesla-fsd 在 HW4（含 Juniper，同属 2026.14.x/2026.20 固件）上实测：nag killer 从 0x39B DAS_status 读取 das_hands_on_state（byte 5 bits[5:2]）做 DAS 感知门控；AP-First 模式监测 0x39B 的 DAS_autopilotState。注意 HW4 上 0x399 为 ISA 限速提示音而非 DAS 状态（HW3 才用 0x399 做 DAS 状态）。"}, {"id": "J3", "name": "InsideEVs：The Updated Tesla Model Y Still Has A Turn Signal Stalk", "type": "博客", "url": "https://insideevs.com/news/746902/tesla-model-y-turn-signal-stalk/", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); Juniper 保留了转向信号拨杆（左拨杆），但移除了右侧换挡拨杆（挡位选择改为中控屏滑动/头顶备用按键）。老款 DBC 中 0x229 SCCM_rightStalk 承载挡位/巡航控制输入，其在 Juniper 上的语义与帧是否仍存在未见公开 CAN 实测证据，暂标 unknown。"}, {"id": "J4", "name": "Tesla 官方 Model Y 电气参考文档（service.tesla.com）", "type": "厂商文档", "url": "https://service.tesla.com/docs/ModelY/ElectricalReference/", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 车型代号确认（Tesla 官方免费电气参考文档）：SOP7 = Austin/Fremont/Shanghai 2025-02-24 起、Berlin 2025-02-17 起 = Juniper 换代起点；后续 Juniper 修订批次为 SOP8（Austin 2025-10-13 / Berlin 2025-11-03）、SOP9（Shanghai 2025-09-01）、SOP10（Austin 2025-12-04 / Berlin 2026-04-01 / Fremont 2025-12-09）、SOP11（Shanghai 2026-03-25）。SOP 影响线束/引脚定义，标注"}, {"id": "J5", "name": "EVOffer Model 3/Y CAN Diagnostic Cable 产品页", "type": "厂商文档", "url": "https://evoffer.com/product/model-3-y-can-diagnostic-cable/", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 厂商线束兼容性文档：EVOffer Model 3/Y CAN 诊断线 Variant B 专门对应 Juniper——Austin/Fremont 2025-02-24 之后、Shanghai/Berlin 2025-02-17 之后生产的 Model Y；并注明与 2025-11 之后美国产 Model Y 不兼容（对应 SOP10 引脚变更）。证明 Juniper 诊断接口布线与老款不同，需专用线束。"}, {"id": "J6", "name": "enhauto Cable Gen2 Model Y - Juniper 2025+ 产品页（搜索结果文本；搜索未返回 verbatim URL，故未虚构链接）", "type": "厂商文档", "url": "None", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 厂商配件文档：enhauto 推出 Juniper 专用线 Cable Gen2 Model Y - Juniper 2025+（Premium & Standard），仅适用于 Model Y Juniper，安装于右侧 A 柱 OBD 口，配合 Commander Gen2 使用。证明 Juniper 诊断接入点/线束与老款 Model Y 不通用。"}, {"id": "J7", "name": "YouTube：How to Connect OBD2 to a 2026 Tesla Model Y Juniper（车主实测）", "type": "博客", "url": "https://www.youtube.com/watch?v=agoHHfryiZc", "path": "—", "lic": "不适用", "note": "第三轮新增 (Juniper 相关); 间接证据（车主实测视频）：2026 款 Model Y Juniper 车主使用 Juniper 专用线束（SENSOTECH）+ OBDLink MX+，Scan My Tesla App 可读取电池 SOH、容量、单体压差等实时数据。说明 BMS/底盘类报文在 Juniper 上可被常规解码工具解析，但视频未给出具体 CAN ID/位定义，不能作为逐信号标注依据，暂标 unknown。"}, {"id": "S32", "name": "MatthewKuKanich/tesla（GitHub 社区逆向）", "type": "GitHub", "url": "https://github.com/matthewkukanich/tesla", "lic": "无 LICENSE 声明", "note": "社区逆向：2024 Highland Model 3 氛围灯控制 0x679（实车抓包+UI差分验证）；Reddit r/TeslaModel3 帖 1h22045 内容与之吻合（约2024-12，作者/日期未独立验证）。非 Tesla 官方。"}, {"id": "S33", "name": "hypery11/flipper-tesla-fsd（GitHub 社区逆向）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd", "lic": "GPL-3.0", "note": "Flipper Zero/ESP32 开源 Tesla CAN 工具；含 0x331 TLSSC Restore、0x370 Nag Killer、0x3FD/0x3F8 可写位等多项实车验证注入配方。社区逆向，非 Tesla 官方。"}, {"id": "S34", "name": "ajouatom/openpilot（carrotpilot fork，Tesla Vehicle Integration 文档）", "type": "GitHub", "url": "https://github.com/ajouatom/openpilot/blob/HEAD/docs/user/en/tesla.md", "path": "—", "lic": "MIT", "note": "社区文档：焕新 Model Y 缺失 0x39D IBST_status，刹车输入改用 0x145 ESP_status；Juniper 直接相关。"}, {"id": "S35", "name": "jordanzhaod/waveshare-single-can-firmware（左拨杆 0x249 CRC 破解文档）", "type": "GitHub", "url": "https://github.com/jordanzhaod/waveshare-single-can-firmware/blob/HEAD/docs/stalk_0x249_crc_solved_zh.md", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x249 左拨杆 CRC8 破解，BASE[counter] XOR OFFSET[status]，实车抓帧 846/846 验证；数据来自 2023.11 Model Y HW3，Juniper 待确认。"}, {"id": "S36", "name": "commaai/opendbc（PR #3797/#3802，0x488 位宽修正）", "type": "GitHub", "url": "https://github.com/commaai/opendbc/commit/d2599bf817bdcfb5e032e0fa9a5468dc191ebebd", "path": "—", "lic": "MIT", "note": "0x488 DAS_steeringControlType 由 2 位拓宽为 3 位（23|3@0+），FSD 14+ 固件；新增 CM_BO_1161（HW3/HW4 专用）。"}, {"id": "S37", "name": "hypery11/flipper-tesla-fsd（issue #177/#180，HW4 0x39B 布局）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/177", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：Highland HW4 第三套 DAS 布局，0x39B autopilotState 在 byte0 低半字节、byte1[7:4] 恒 0；Autopark 时 state=6；byte3 三位 autoparkReady/autoParked/autoparkWaitingForBrake。"}, {"id": "S38", "name": "hypery11/flipper-tesla-fsd（issue #183，0x318 计数器修正）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/183", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x318 GTW_carState byte6 实为 +2 滚动计数器，非 GTW_updateInProgress 标志位；OTA 判定据此修正，v2.16-beta.28 已修。"}, {"id": "S39", "name": "hypery11/flipper-tesla-fsd（Discussion，Smart Summon 解锁位推测）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/discussions", "path": "—", "lic": "GPL-3.0", "note": "实验性/低置信度推测：0x3FD MUX1 byte6 bit7（bit55）为召唤解锁使能位；与 S48 实车确认的 bit47 存在差异，并列记录以实车为准。"}, {"id": "S40", "name": "hypery11/flipper-tesla-fsd（Discussion，0x045 拨杆仿冒帧）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/discussions", "path": "—", "lic": "GPL-3.0", "note": "实验性/低置信度：0x045（69）“智驾控制拨杆”仿冒帧用于退出 AP 再重激活 FSD；位布局缺失，原帖未能复核。"}, {"id": "S41", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.9.1.3，车窗 Auto Down）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "社区逆向：0x3C2 MUX0 byte6 bits[3:2] VCLEFT_btnWindowSwPackAutoDownLF，空闲值 1→Auto Down 二档值 2；Model YL 实车抓包修正 DBC bit35 覆盖方案；注入/车窗动作未验证。YL=Model Y L 六座版，与 Juniper 独立。"}, {"id": "S42", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.19.0，视觉速度控制）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "实验性：0x3FD MUX1 bit49 UI_enableVisionSpeedControl；坐标转引 dzid26/ESP32-DualCAN DBC，实车接受未验证。"}, {"id": "S43", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.17.0/3.18.0→v3.20.0，视觉速度实验退役）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "负结果：0x3F8 bits20-21 UI_visionSpeedType / bit39 UI_adaptiveSetSpeedEnable 实验失败退役。"}, {"id": "S44", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.12.0，国家码）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "实验性/低置信度：0x238 UI_countryCode=554（新西兰）+ 0x7FF MUX1 GTW_country 新西兰小端编码。"}, {"id": "S45", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.30，autoparkReady 语义）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x39B DAS_autoparkReady 语义澄清，仅表示“有可用车位”（P 图标），非 Autopark 进行中；真特征为静止→Autopark 状态或 autoParked/autoparkWaitingForBrake；实车确认。"}, {"id": "S46", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.31，速度配置位修正）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x3FD mux2 速度配置位修正，bits60-62=speed profile（0-3）、bit63=valid；旧固件写错一位导致 valid 被清零、HW4 speed offset 失效；实车确认，HW4 适用。"}, {"id": "S47", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.32，电池预热触发）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x082 电池预热/预处理触发（ESP32 仪表盘稳定功能）；release 未披露字节位布局。"}, {"id": "S48", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.33/34，Summon 使能位）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x3FD mux1 bit47=Summon-enable（实车确认，不属于 nag 逻辑）；bit19=EU 限制清除（nag killer 改走 bit19+0x370 EPAS echo）；取代 S39 的 bit55 推测。"}, {"id": "S49", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.34，Summon 自动关闭/档杆帧缺失）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：Summon EU Unlock 在 0x257 车速>3km/h 时自动关闭；0x229 档杆帧在 Palladium Model S/X Party 总线上不存在；实车确认。"}, {"id": "S50", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.36，加速模式 pedalMap）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.16-beta.36", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x334 UI_powertrainControl 加速模式，UI_pedalMap=byte0 bits5-6（例：车发 map 1=SPORT），counter=byte6 高半字节沿用车发值，checksum=byte7 加法校验（219/219 实车帧校验通过）；约 500ms 周期；Vehicle/Chassis CAN；功能未实车验证。"}, {"id": "S51", "name": "hypery11/flipper-tesla-fsd（issue #191，2020 Model 3 X120 接头引脚）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/191", "path": "—", "lic": "GPL-3.0", "note": "社区实测（无信号位定义，仅作接头记录）：2020 款 Model 3 SOP4 X120 接头，Party CAN High=pin5（蓝）、Low=pin6（白），12V+=pin9（红）、12V-=pin18（黑）；该车 X052 44/45 无线、X930F pin14 为粗地线。Juniper 不适用。"}, {"id": "S52", "name": "hypery11/flipper-tesla-fsd（issue #211，2024 Fremont Model Y 后部接头）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/211", "path": "—", "lic": "GPL-3.0", "note": "社区实测（无信号位定义，仅作总线可达性记录）：2024-07 Fremont Model Y 后部 26-pin 接头 18/19 仅有 Vehicle CAN（无 Party），含 0x334/0x293/0x3C2/BMS/0x25D/0x7FF，无 0x370/0x257/0x118/0x398；nag killer 与 AP/FSD 功能无法激活。Juniper 线束不同，勿照搬。"}, {"id": "S53", "name": "hypery11/flipper-tesla-fsd（v2.16-beta.35，HW3 路径修正）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：HW3 路径修正，不再重写 0x3FD 的 FSD 最大速度偏移与跟随距离驱动的驾驶 profile，只置 FSD 使能位；位布局未在 release 中披露。Juniper（HW4）不适用。"}, {"id": "S54", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.29.1，刹车信号）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "社区逆向：0x145 ESP_status byte3 bits5-6 driverBrakeApply（1=释放、2=踩下、0/3=无效）；0x39D IBST_status 作为独立刹车源保留，fail-closed 仲裁；CHANGELOG 称 Juniper 刹车可用性仍需实车原始证据。"}, {"id": "S55", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.25.0，召唤心跳）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "实验性：0x3F8 UI_driverAssistControl UI_summonHeartbeat bits2-3，raw 0-3 可选覆盖；LAB-only，会话级，不写 NVS；声明未做实车传输/道路测试。"}, {"id": "S56", "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.26.0/v3.27.0，ISA 抑制路由）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md", "path": "—", "lic": "无 LICENSE 声明", "note": "实验性：ISA 抑制路由，YL 走 Party CAN A 0x399，Standard 拓扑走 Chassis CAN B 0x399，Legacy Nag 走 Body 0x39B；CHIME 1-only 策略，有效 AP 激活门控。"}, {"id": "S57", "name": "hypery11/flipper-tesla-fsd（v2.17-beta.1，充电口类型）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.1", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x25D CP_status 充电口类型，仪表盘显示车端上报的充电口类型；可选项重写 8 字节 US-Tesla 帧为 IEC CCS（导航识别欧标超充）；Tesla234987234sdf 实车验证；作者未独立验证。"}, {"id": "S58", "name": "hypery11/flipper-tesla-fsd（v2.17-beta.1/2，胎压 7 字节形式）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x219 胎压，5 字节 DBC 形式 + 新车 7 字节形式（目标值对 + 四个轮胎压力）；7 字节列顺序 FL/FR/RL/RR 经 @nobless 2024 Model Y 车机胎压屏照片确认（一辆车确认）。"}, {"id": "S59", "name": "hypery11/flipper-tesla-fsd（v2.17-beta.2，转向角纠错）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x129 转向角字节纠错，旧解码误读 CRC/计数器字节为角度（读出 819–1228°），已按 DBC 字节修正并仅在车端标记有效时使用；EPAS-faithful nag 方向选择受此影响；@danpadure/@nobless 黑盒记录，PR #258。"}, {"id": "S60", "name": "hypery11/flipper-tesla-fsd（v2.17-beta.3，电池包 SOC 取值统一）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.3", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x292 电池包 SOC，该帧同时携带最小单体 SOC 与 UI SOC；两端 App 现统一采用 UI SOC（同帧 81.8% vs 82.9% 实车比对）；PR #260，#211 帧。"}, {"id": "S61", "name": "hypery11/flipper-tesla-fsd（v2.17-beta.2，车端 SOC/电池温度负结果）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x33A 车端 SOC 并列显示（解码转引 @ukinora fork，#251/#254/PR #257）；附带负结果：0x312 电池包温度在部分车型（例 Model Y）解码异常（-50~8°C），不可信读数已隐藏。"}, {"id": "S62", "name": "06066060606060/t2can-universal-unlock（PR #16/#17，ACA 语义修正）", "type": "GitHub", "url": "https://github.com/06066060606060/t2can-universal-unlock/pull/16", "path": "—", "lic": "无 LICENSE 声明", "note": "社区逆向：0x118 DI_autonomyControlActive bit50（ACA）语义修正，TACC/AP 时亦置位，非召唤专属；确认召唤须 ACA + 0x3F8 UI_selfParkRequest 锁存；Highland Model 3 EU HW4 固件 2026.26 实车确认；PR #16 已合并（2026-10-29），PR #17 开放（2026-10-30）；Juniper 待确认。"}, {"id": "S63", "name": "hypery11/flipper-tesla-fsd（issue #264，0x3F8 跟随距离原始值与 Speed Override 映射）", "type": "GitHub", "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/264", "path": "—", "lic": "GPL-3.0", "note": "社区逆向：0x3F8 UI_accFollowDistanceSetting byte5 bits[7:5] 原始值 0–7，非屏幕档位数，屏幕↔raw 映射待钉死；默认跟随距离不驱动 profile；HW3 Speed Override 开启时 raw 1→profile 2、raw 2→profile 1、raw 3→profile 0，raw 0/4/5/6/7 不变；维护者回复，HW3；Juniper 待确认。"}, {"id": "S64", "name": "talas9/tesla_can_signals（commit c62fdf2，HW2.5 APE 静态分析研究档案）", "type": "GitHub", "url": "https://github.com/talas9/tesla_can_signals/commit/c62fdf2", "path": "—", "lic": "无 LICENSE 声明", "note": "实验性/低置信度：HW2.5 APE 旧镜像静态分析，7 个字段；新帧 0x3EE（1006）4 个 + 0x5D9（1497）1 个；0x399 bits0–3、0x247 bits32–38 为旧 APE 变体定义；研究标签非 OEM 名称；网络归属与 HW4 兼容性未验证。"}]
+[
+ {
+  "id": "S1",
+  "name": "joshwardell/model3dbc",
+  "type": "GitHub",
+  "url": "https://github.com/joshwardell/model3dbc",
+  "path": "Model3CAN.dbc",
+  "lic": "MIT",
+  "note": "主出处；社区逆向工程成果，非特斯拉官方规范；159 报文 / 2752 信号"
+ },
+ {
+  "id": "S2",
+  "name": "chxrro/teslacan",
+  "type": "GitHub",
+  "url": "https://github.com/chxrro/teslacan",
+  "path": "Model3CAN.dbc",
+  "lic": "MIT",
+  "note": "与 S1 文件逐字节一致（sha256 相同），为镜像/分支；159 报文 / 2752 信号"
+ },
+ {
+  "id": "S3",
+  "name": "colinm-sys/tesla-can-boost",
+  "type": "GitHub",
+  "url": "https://github.com/colinm-sys/tesla-can-boost",
+  "path": "dbc/Model3CAN.dbc",
+  "lic": "未声明（GitHub API 返回 NOASSERTION）",
+  "note": "基于 model3dbc 衍生；159 报文 / 2752 信号；与 S1 相比部分信号定义有改动，见差异标注"
+ },
+ {
+  "id": "S4",
+  "name": "onyx-m2/onyx-m2-dbc",
+  "type": "GitHub",
+  "url": "https://github.com/onyx-m2/onyx-m2-dbc",
+  "path": "tesla_model3.dbc",
+  "lic": "未知（仓库未提供可识别的 LICENSE）",
+  "note": "Onyx M2 项目 DBC；命名体系与 model3dbc 不同（如 DI_bmsRequest）；cantools 严格解析失败（UTC_unixTime 信号越界），已用宽松解析提取；316 报文 / 8484 信号；第二轮已做位字段审计，问题信号行见信号汇总表“位字段待确认/待确认”标注"
+ },
+ {
+  "id": "S5",
+  "name": "adminius/tesla-can-dbc",
+  "type": "GitHub",
+  "url": "https://github.com/adminius/tesla-can-dbc",
+  "path": "tesla_model3.dbc",
+  "lic": "未知",
+  "note": "与 S4 文件逐字节一致（sha256 相同），为镜像；README 声明动态加载地址为 onyx-m2 原仓库"
+ },
+ {
+  "id": "S6",
+  "name": "thezim/DBCTools",
+  "type": "GitHub",
+  "url": "https://github.com/thezim/DBCTools",
+  "path": "Samples/tesla_model3.dbc",
+  "lic": "未知（GitHub API 查询返回 404，无 LICENSE 文件）",
+  "note": "cantools 严格解析失败（EPAS3P_sysStatus 信号重叠），已用宽松解析提取；348 报文 / 7924 信号；含 Model S/X 时代 EPAS 等信号，需注意适用车型"
+ },
+ {
+  "id": "S7",
+  "name": "commaai/opendbc",
+  "type": "GitHub",
+  "url": "https://github.com/commaai/opendbc",
+  "path": "opendbc/dbc/tesla_model3_vehicle.dbc",
+  "lic": "MIT",
+  "note": "openpilot 实际使用的子集（车辆总线相关）；11 报文 / 209 信号"
+ },
+ {
+  "id": "S8",
+  "name": "commaai/opendbc",
+  "type": "GitHub",
+  "url": "https://github.com/commaai/opendbc",
+  "path": "opendbc/dbc/tesla_model3_party.dbc",
+  "lic": "MIT",
+  "note": "party CAN（第三方/附加总线）相关子集；23 报文 / 264 信号"
+ },
+ {
+  "id": "F1",
+  "name": "Model 3 CAN IDs and payload（社区电子表格）",
+  "type": "社区电子表格/Wiki",
+  "url": "https://docs.google.com/spreadsheets/d/1ijvNE4lU9Xoruvcg5AhUNLKr7xYyHcxa8YSkTxAERUw/edit#gid=0",
+  "path": "—",
+  "lic": "不适用",
+  "note": "社区整理的 CAN ID 与字节级载荷描述（265 行）；表头明确警告已过时、以 DBC 为准；经 iDoka/awesome-automotive-can-id 收录发现"
+ },
+ {
+  "id": "F2",
+  "name": "Racelogic Vehicle CAN Database（Tesla Model 3 PDF）",
+  "type": "厂商文档",
+  "url": "https://www.racelogic.co.uk/_downloads/vbox/Vehicles/Other/Docs/Tesla-Model%203.pdf",
+  "path": "—",
+  "lic": "版权归 Racelogic 所有",
+  "note": "仅列出 22 个可用信号名与单位，未提供 CAN ID/位定义；已收录信号名，位字段标注未知"
+ },
+ {
+  "id": "F3",
+  "name": "Tesla Motors Club 论坛（Scan My Tesla 帖）",
+  "type": "论坛",
+  "url": "https://teslamotorsclub.com/tmc/threads/scan-my-tesla-a-canbus-reader-for-android.112636/page-30",
+  "path": "—",
+  "lic": "不适用",
+  "note": "单条帖子实测观测值（2020 款 Model 3 长续航 BMS_nominalFullPackEnergy≈77.8 kWh，Scan My Tesla 作者 amund7）；非位定义，仅作参考"
+ },
+ {
+  "id": "F4",
+  "name": "CSDN 博客（model3dbc 教程，两篇）",
+  "type": "博客",
+  "url": "https://blog.csdn.net/gitblog_00039/article/details/153916135",
+  "path": "—",
+  "lic": "不适用",
+  "note": "内容为 AI 生成的 model3dbc 使用教程，无独立信号定义，未纳入汇总表；另一篇：https://blog.csdn.net/gitblog_00578/article/details/156041884"
+ },
+ {
+  "id": "F5",
+  "name": "Tesla Owners Online 论坛（Diagnostic port and data access mega-thread）",
+  "type": "论坛",
+  "url": "https://teslaownersonline.com/threads/diagnostic-port-and-data-access.7502/",
+  "path": "—",
+  "lic": "不适用",
+  "note": "社区主要的 CAN 解码讨论帖（2200+ 回帖），S4/S5 出处 README 明确致谢该帖；本轮页面直接抓取失败，ID 723(UI_solarData)7 个信号的定义引自该帖 page-105 post-349702（经由 GitHub issue 转引），与 S1 定义完全一致；帖内其余内容待第三轮用登录态浏览器补充抓取"
+ },
+ {
+  "id": "S9",
+  "name": "wxfmiiot/onyx-m2-dbc",
+  "type": "GitHub",
+  "url": "https://github.com/wxfmiiot/onyx-m2-dbc",
+  "path": "tesla_model3.dbc",
+  "lic": "未知（上游 onyx-m2 无 license 文件）",
+  "note": "第三轮新增；fork/mirror，逐字节与 S4 一致，无独立新定义；README 仍引用上游 onyx raw URL"
+ },
+ {
+  "id": "S10",
+  "name": "hqs17017301634-max/onyx-m2-dbc",
+  "type": "GitHub",
+  "url": "https://github.com/hqs17017301634-max/onyx-m2-dbc",
+  "path": "tesla_model3.dbc",
+  "lic": "未知（上游 onyx-m2 无 license 文件）",
+  "note": "第三轮新增；fork/mirror，逐字节与 S4 一致，无独立新定义"
+ },
+ {
+  "id": "S11",
+  "name": "peach-cn/model3dbc",
+  "type": "GitHub",
+  "url": "https://github.com/peach-cn/model3dbc",
+  "path": "Model3CAN.dbc",
+  "lic": "未知（fork 自 joshwardell/model3dbc，上游为 MIT；README 明确提示下载 Josh Wardell 最新版本）",
+  "note": "第三轮新增；镜像/fork，逐字节与 S1 一致，无独立新定义；默认分支为 master"
+ },
+ {
+  "id": "S13",
+  "name": "hakugyomyon/model3-can-bus-simulation",
+  "type": "GitHub",
+  "url": "https://github.com/hakugyomyon/model3-can-bus-simulation",
+  "path": "CANdb/Model3_Battery.dbc, CANdb/Model3_Drive.dbc, CANdb/Model3_Thermal.dbc（README 曾误写为 Model3/CANdb，实际根目录为 CANdb）",
+  "lic": "未知（仓库无 LICENSE 文件）",
+  "note": "第三轮新增；派生子集：与 S1 对比，Battery 304/304 信号定义完全一致；Thermal 382/382 完全一致；Drive 475/487 数值一致，另 12 个仅因科学记数法文本（2e-05 vs 2E-005）被脚本判差、语义相同。节点接收者有更改。非独立原创 wire-format 定义。"
+ },
+ {
+  "id": "S14",
+  "name": "talas9/tesla_can_signals",
+  "type": "GitHub",
+  "url": "https://github.com/talas9/tesla_can_signals",
+  "path": "Model3/Model3_ETH.compact.json, ModelY/ModelY_ETH.compact.json（JSON 信号数据库，非 .dbc）",
+  "lic": "未知（仓库无 LICENSE 文件；README 仅一句话）",
+  "note": "第三轮新增；实质性新来源。与 S1 对比：148 个 message ID 中 35 个在 S1，113 个不在 S1；共享 ID 中 52 个信号定义完全一致、22 个同名信号 wire-format 有差异、33 个 talas9 信号名不在 S1 对应 message。每信号含 start_position/width/endianness/signedness/scale/offset/min/max/units/enum/cycle time/sender/receiver。版本 3.1.2，ETH 500kbps。Model3 与 ModelY 两个文件除 product 字段外信号内容完全相"
+ },
+ {
+  "id": "S15",
+  "name": "mikegapinski/tesla-can-explorer",
+  "type": "GitHub",
+  "url": "https://github.com/mikegapinski/tesla-can-explorer",
+  "path": "data/can_frames_decoded_all_values_mcu3.json（数据文件实际经 onemiless/tesla-can-explorer 镜像下载；mikegapinski 仓库 raw 暂返回 404）",
+  "lic": "0BSD（repo README 声明；镜像未改 license）",
+  "note": "第三轮新增；实质性新来源：Model 3 / firmware 2026.2 / MCU3(AMD) 的 MCU 固件 libQtCarCANData.so / libQtCarVAPI.so 逆向信号字典，577 frames、40,484 signals、62,007 enum value rows。只提供帧→信号名与枚举标签映射，无 bit position/scale/offset。与 S1/S4/S6 的 406 个已知 ID 对比：296 个 ID 重叠（含 11,754 个信号名），281 个 ID 全新。全部帧 bus_name 标注为 ETH。全部信号名已提取为同目录 vapi_mcu3"
+ },
+ {
+  "id": "S16",
+  "name": "tuncasoftbildik/tesla-can-mod",
+  "type": "GitHub",
+  "url": "https://github.com/tuncasoftbildik/tesla-can-mod",
+  "path": "TESLA_CAN_STEERING_REFERENCE.md, TESLA_CAN_BATTERY_REFERENCE.md（参考文档，非 DBC）",
+  "lic": "MIT",
+  "note": "第三轮新增；二次汇编文档，明确汇编自 S1/S4/论坛/逆向；含可提取的位级定义：转向参考 16 条（0x101/0x370/0x214/0x488）、电池参考 72 条（0x132/0x292/0x332/0x312/0x212/0x352/0x33A/0x082/0x2D2/0x252/0x2B2/0x3D2/0x3F2/0x20A/0x232/0x204/0x13D/0x29D）。已写入 en_community.json。"
+ },
+ {
+  "id": "S17",
+  "name": "hypery11/flipper-tesla-fsd",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd",
+  "path": "enhauto-re/CAN_DICTIONARY.md, enhauto-re/COMMANDER_VS_TESLAMOD.md, HARDWARE.md, commit 796545d ENHAUTO.md（文档+代码，非 DBC）",
+  "lic": "GPLv3",
+  "note": "第三轮新增；zilviaimbalanced664/flipper-tesla-fsd 的活跃 fork（上游 hypery11 账号被封后转移到此 fork）。commit 796545d 的 signal parser 含 6 个位级解码（0x257/0x370/0x145/0x101）；COMMANDER_VS_TESLAMOD.md 含 17 个 CAN 动作映射（0x3FD/0x3F8/0x370/0x399/0x3F5/0x229/0x082/0x318/0x343/0x102/0x101/0x2D2，多数位映射未完全确认）；HARDWARE.md 含 11 个实测 Party CAN 帧（X"
+ },
+ {
+  "id": "S18",
+  "name": "damienmaguire/Tesla-Model-3-Charger",
+  "type": "GitHub",
+  "url": "https://github.com/damienmaguire/Tesla-Model-3-Charger",
+  "path": "Software/M3_PCS_V6.ino（Arduino 代码，非 DBC）",
+  "lic": "MIT",
+  "note": "第三轮新增；Model 3 PCS 充电机实车逆向代码：0x264（AClim/ACpwr/ACvolts/ACamps）、0x224（DCDCamps）、0x2C4 mux6（HVvolts/LVvolts）、0x108（HV on/off 请求）、0x212（BMS ready 固定 payload）、0x22A（DCDC 启动）。信号名为代码变量名，非 Tesla 官方命名。已写入 en_community.json。"
+ },
+ {
+  "id": "S12",
+  "name": "sherpatch/cartilage-car-hacking-lab",
+  "type": "GitHub",
+  "url": "https://github.com/sherpatch/cartilage-car-hacking-lab",
+  "path": "third_party/tesla_model3dbc/Model3CAN.dbc（vendored）+ docs/TESLA_CAN_PROFILE.md",
+  "lic": "MIT（vendored 上游 joshwardell/model3dbc；仓库内保留原 LICENSE 文本）",
+  "note": "第三轮新增；vendored S1，无独立新定义。TESLA_CAN_PROFILE.md 提供佐证性工程说明：0x257/0x118 的加法校验和算法（checksum = (id_low + id_high + sum(payload 除 checksum 字节)) & 0xFF）、DBC 标注的发送方/总线标签、GenMsgCycleTime（0x118=10ms、0x129=10ms、0x257=20ms、0x212=100ms、0x292=100ms）与 openDBC 交叉验证结论。第一轮已记录为 vendored S1。"
+ },
+ {
+  "id": "F6",
+  "name": "OpenInverter 论坛（Tesla Model 3 Battery Hacking）",
+  "type": "论坛",
+  "url": "https://openinverter.org/forum/",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增；英文论坛实测帖 4 条信号含义"
+ },
+ {
+  "id": "J1",
+  "name": "flipper-tesla-fsd HARDWARE.md（hypery11）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/blob/HEAD/HARDWARE.md",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 社区开源项目 flipper-tesla-fsd 在 Model Y Juniper RWD（2025，固件 2026.14.3）上双 CAN 实测：0x370 以 EPAS3P_sysStatus 名称出现（100 Hz），而非老款 DBC 中的 EPAS3S_sysStatus；且 0x370 仅出现在 Chassis CAN / 网关转发的 bus 6 拷贝中，在 Vehicle CAN（X179 9/10）上 60 秒内 20,760 帧中 0 帧出现。报文名与老款定义不同。"
+ },
+ {
+  "id": "J2",
+  "name": "flipper-tesla-fsd issue #100 及 README（hypery11）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/100",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 社区开源项目 flipper-tesla-fsd 在 HW4（含 Juniper，同属 2026.14.x/2026.20 固件）上实测：nag killer 从 0x39B DAS_status 读取 das_hands_on_state（byte 5 bits[5:2]）做 DAS 感知门控；AP-First 模式监测 0x39B 的 DAS_autopilotState。注意 HW4 上 0x399 为 ISA 限速提示音而非 DAS 状态（HW3 才用 0x399 做 DAS 状态）。"
+ },
+ {
+  "id": "J3",
+  "name": "InsideEVs：The Updated Tesla Model Y Still Has A Turn Signal Stalk",
+  "type": "博客",
+  "url": "https://insideevs.com/news/746902/tesla-model-y-turn-signal-stalk/",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); Juniper 保留了转向信号拨杆（左拨杆），但移除了右侧换挡拨杆（挡位选择改为中控屏滑动/头顶备用按键）。老款 DBC 中 0x229 SCCM_rightStalk 承载挡位/巡航控制输入，其在 Juniper 上的语义与帧是否仍存在未见公开 CAN 实测证据，暂标 unknown。"
+ },
+ {
+  "id": "J4",
+  "name": "Tesla 官方 Model Y 电气参考文档（service.tesla.com）",
+  "type": "厂商文档",
+  "url": "https://service.tesla.com/docs/ModelY/ElectricalReference/",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 车型代号确认（Tesla 官方免费电气参考文档）：SOP7 = Austin/Fremont/Shanghai 2025-02-24 起、Berlin 2025-02-17 起 = Juniper 换代起点；后续 Juniper 修订批次为 SOP8（Austin 2025-10-13 / Berlin 2025-11-03）、SOP9（Shanghai 2025-09-01）、SOP10（Austin 2025-12-04 / Berlin 2026-04-01 / Fremont 2025-12-09）、SOP11（Shanghai 2026-03-25）。SOP 影响线束/引脚定义，标注"
+ },
+ {
+  "id": "J5",
+  "name": "EVOffer Model 3/Y CAN Diagnostic Cable 产品页",
+  "type": "厂商文档",
+  "url": "https://evoffer.com/product/model-3-y-can-diagnostic-cable/",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 厂商线束兼容性文档：EVOffer Model 3/Y CAN 诊断线 Variant B 专门对应 Juniper——Austin/Fremont 2025-02-24 之后、Shanghai/Berlin 2025-02-17 之后生产的 Model Y；并注明与 2025-11 之后美国产 Model Y 不兼容（对应 SOP10 引脚变更）。证明 Juniper 诊断接口布线与老款不同，需专用线束。"
+ },
+ {
+  "id": "J6",
+  "name": "enhauto Cable Gen2 Model Y - Juniper 2025+ 产品页（搜索结果文本；搜索未返回 verbatim URL，故未虚构链接）",
+  "type": "厂商文档",
+  "url": "None",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 厂商配件文档：enhauto 推出 Juniper 专用线 Cable Gen2 Model Y - Juniper 2025+（Premium & Standard），仅适用于 Model Y Juniper，安装于右侧 A 柱 OBD 口，配合 Commander Gen2 使用。证明 Juniper 诊断接入点/线束与老款 Model Y 不通用。"
+ },
+ {
+  "id": "J7",
+  "name": "YouTube：How to Connect OBD2 to a 2026 Tesla Model Y Juniper（车主实测）",
+  "type": "博客",
+  "url": "https://www.youtube.com/watch?v=agoHHfryiZc",
+  "path": "—",
+  "lic": "不适用",
+  "note": "第三轮新增 (Juniper 相关); 间接证据（车主实测视频）：2026 款 Model Y Juniper 车主使用 Juniper 专用线束（SENSOTECH）+ OBDLink MX+，Scan My Tesla App 可读取电池 SOH、容量、单体压差等实时数据。说明 BMS/底盘类报文在 Juniper 上可被常规解码工具解析，但视频未给出具体 CAN ID/位定义，不能作为逐信号标注依据，暂标 unknown。"
+ },
+ {
+  "id": "S32",
+  "name": "MatthewKuKanich/tesla（GitHub 社区逆向）",
+  "type": "GitHub",
+  "url": "https://github.com/matthewkukanich/tesla",
+  "lic": "无 LICENSE 声明",
+  "note": "社区逆向：2024 Highland Model 3 氛围灯控制 0x679（实车抓包+UI差分验证）；Reddit r/TeslaModel3 帖 1h22045 内容与之吻合（约2024-12，作者/日期未独立验证）。非 Tesla 官方。"
+ },
+ {
+  "id": "S33",
+  "name": "hypery11/flipper-tesla-fsd（GitHub 社区逆向）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd",
+  "lic": "GPL-3.0",
+  "note": "Flipper Zero/ESP32 开源 Tesla CAN 工具；含 0x331 TLSSC Restore、0x370 Nag Killer、0x3FD/0x3F8 可写位等多项实车验证注入配方。社区逆向，非 Tesla 官方。"
+ },
+ {
+  "id": "S34",
+  "name": "ajouatom/openpilot（carrotpilot fork，Tesla Vehicle Integration 文档）",
+  "type": "GitHub",
+  "url": "https://github.com/ajouatom/openpilot/blob/HEAD/docs/user/en/tesla.md",
+  "path": "—",
+  "lic": "MIT",
+  "note": "社区文档：焕新 Model Y 缺失 0x39D IBST_status，刹车输入改用 0x145 ESP_status；Juniper 直接相关。"
+ },
+ {
+  "id": "S35",
+  "name": "jordanzhaod/waveshare-single-can-firmware（左拨杆 0x249 CRC 破解文档）",
+  "type": "GitHub",
+  "url": "https://github.com/jordanzhaod/waveshare-single-can-firmware/blob/HEAD/docs/stalk_0x249_crc_solved_zh.md",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x249 左拨杆 CRC8 破解，BASE[counter] XOR OFFSET[status]，实车抓帧 846/846 验证；数据来自 2023.11 Model Y HW3，Juniper 待确认。"
+ },
+ {
+  "id": "S36",
+  "name": "commaai/opendbc（PR #3797/#3802，0x488 位宽修正）",
+  "type": "GitHub",
+  "url": "https://github.com/commaai/opendbc/commit/d2599bf817bdcfb5e032e0fa9a5468dc191ebebd",
+  "path": "—",
+  "lic": "MIT",
+  "note": "0x488 DAS_steeringControlType 由 2 位拓宽为 3 位（23|3@0+），FSD 14+ 固件；新增 CM_BO_1161（HW3/HW4 专用）。"
+ },
+ {
+  "id": "S37",
+  "name": "hypery11/flipper-tesla-fsd（issue #177/#180，HW4 0x39B 布局）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/177",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：Highland HW4 第三套 DAS 布局，0x39B autopilotState 在 byte0 低半字节、byte1[7:4] 恒 0；Autopark 时 state=6；byte3 三位 autoparkReady/autoParked/autoparkWaitingForBrake。"
+ },
+ {
+  "id": "S38",
+  "name": "hypery11/flipper-tesla-fsd（issue #183，0x318 计数器修正）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/183",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x318 GTW_carState byte6 实为 +2 滚动计数器，非 GTW_updateInProgress 标志位；OTA 判定据此修正，v2.16-beta.28 已修。"
+ },
+ {
+  "id": "S39",
+  "name": "hypery11/flipper-tesla-fsd（Discussion，Smart Summon 解锁位推测）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/discussions",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "实验性/低置信度推测：0x3FD MUX1 byte6 bit7（bit55）为召唤解锁使能位；与 S48 实车确认的 bit47 存在差异，并列记录以实车为准。"
+ },
+ {
+  "id": "S40",
+  "name": "hypery11/flipper-tesla-fsd（Discussion，0x045 拨杆仿冒帧）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/discussions",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "实验性/低置信度：0x045（69）“智驾控制拨杆”仿冒帧用于退出 AP 再重激活 FSD；位布局缺失，原帖未能复核。"
+ },
+ {
+  "id": "S41",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.9.1.3，车窗 Auto Down）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "社区逆向：0x3C2 MUX0 byte6 bits[3:2] VCLEFT_btnWindowSwPackAutoDownLF，空闲值 1→Auto Down 二档值 2；Model YL 实车抓包修正 DBC bit35 覆盖方案；注入/车窗动作未验证。YL=Model Y L 六座版，与 Juniper 独立。"
+ },
+ {
+  "id": "S42",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.19.0，视觉速度控制）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "实验性：0x3FD MUX1 bit49 UI_enableVisionSpeedControl；坐标转引 dzid26/ESP32-DualCAN DBC，实车接受未验证。"
+ },
+ {
+  "id": "S43",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.17.0/3.18.0→v3.20.0，视觉速度实验退役）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "负结果：0x3F8 bits20-21 UI_visionSpeedType / bit39 UI_adaptiveSetSpeedEnable 实验失败退役。"
+ },
+ {
+  "id": "S44",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.12.0，国家码）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "实验性/低置信度：0x238 UI_countryCode=554（新西兰）+ 0x7FF MUX1 GTW_country 新西兰小端编码。"
+ },
+ {
+  "id": "S45",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.30，autoparkReady 语义）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x39B DAS_autoparkReady 语义澄清，仅表示“有可用车位”（P 图标），非 Autopark 进行中；真特征为静止→Autopark 状态或 autoParked/autoparkWaitingForBrake；实车确认。"
+ },
+ {
+  "id": "S46",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.31，速度配置位修正）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x3FD mux2 速度配置位修正，bits60-62=speed profile（0-3）、bit63=valid；旧固件写错一位导致 valid 被清零、HW4 speed offset 失效；实车确认，HW4 适用。"
+ },
+ {
+  "id": "S47",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.32，电池预热触发）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x082 电池预热/预处理触发（ESP32 仪表盘稳定功能）；release 未披露字节位布局。"
+ },
+ {
+  "id": "S48",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.33/34，Summon 使能位）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x3FD mux1 bit47=Summon-enable（实车确认，不属于 nag 逻辑）；bit19=EU 限制清除（nag killer 改走 bit19+0x370 EPAS echo）；取代 S39 的 bit55 推测。"
+ },
+ {
+  "id": "S49",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.34，Summon 自动关闭/档杆帧缺失）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：Summon EU Unlock 在 0x257 车速>3km/h 时自动关闭；0x229 档杆帧在 Palladium Model S/X Party 总线上不存在；实车确认。"
+ },
+ {
+  "id": "S50",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.36，加速模式 pedalMap）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.16-beta.36",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x334 UI_powertrainControl 加速模式，UI_pedalMap=byte0 bits5-6（例：车发 map 1=SPORT），counter=byte6 高半字节沿用车发值，checksum=byte7 加法校验（219/219 实车帧校验通过）；约 500ms 周期；Vehicle/Chassis CAN；功能未实车验证。"
+ },
+ {
+  "id": "S51",
+  "name": "hypery11/flipper-tesla-fsd（issue #191，2020 Model 3 X120 接头引脚）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/191",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区实测（无信号位定义，仅作接头记录）：2020 款 Model 3 SOP4 X120 接头，Party CAN High=pin5（蓝）、Low=pin6（白），12V+=pin9（红）、12V-=pin18（黑）；该车 X052 44/45 无线、X930F pin14 为粗地线。Juniper 不适用。"
+ },
+ {
+  "id": "S52",
+  "name": "hypery11/flipper-tesla-fsd（issue #211，2024 Fremont Model Y 后部接头）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/211",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区实测（无信号位定义，仅作总线可达性记录）：2024-07 Fremont Model Y 后部 26-pin 接头 18/19 仅有 Vehicle CAN（无 Party），含 0x334/0x293/0x3C2/BMS/0x25D/0x7FF，无 0x370/0x257/0x118/0x398；nag killer 与 AP/FSD 功能无法激活。Juniper 线束不同，勿照搬。"
+ },
+ {
+  "id": "S53",
+  "name": "hypery11/flipper-tesla-fsd（v2.16-beta.35，HW3 路径修正）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：HW3 路径修正，不再重写 0x3FD 的 FSD 最大速度偏移与跟随距离驱动的驾驶 profile，只置 FSD 使能位；位布局未在 release 中披露。Juniper（HW4）不适用。"
+ },
+ {
+  "id": "S54",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.29.1，刹车信号）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "社区逆向：0x145 ESP_status byte3 bits5-6 driverBrakeApply（1=释放、2=踩下、0/3=无效）；0x39D IBST_status 作为独立刹车源保留，fail-closed 仲裁；CHANGELOG 称 Juniper 刹车可用性仍需实车原始证据。"
+ },
+ {
+  "id": "S55",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.25.0，召唤心跳）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "实验性：0x3F8 UI_driverAssistControl UI_summonHeartbeat bits2-3，raw 0-3 可选覆盖；LAB-only，会话级，不写 NVS；声明未做实车传输/道路测试。"
+ },
+ {
+  "id": "S56",
+  "name": "06066060606060/t2can-universal-unlock（CHANGELOG v3.26.0/v3.27.0，ISA 抑制路由）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/blob/main/CHANGELOG.md",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "实验性：ISA 抑制路由，YL 走 Party CAN A 0x399，Standard 拓扑走 Chassis CAN B 0x399，Legacy Nag 走 Body 0x39B；CHIME 1-only 策略，有效 AP 激活门控。"
+ },
+ {
+  "id": "S57",
+  "name": "hypery11/flipper-tesla-fsd（v2.17-beta.1，充电口类型）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.1",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x25D CP_status 充电口类型，仪表盘显示车端上报的充电口类型；可选项重写 8 字节 US-Tesla 帧为 IEC CCS（导航识别欧标超充）；Tesla234987234sdf 实车验证；作者未独立验证。"
+ },
+ {
+  "id": "S58",
+  "name": "hypery11/flipper-tesla-fsd（v2.17-beta.1/2，胎压 7 字节形式）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x219 胎压，5 字节 DBC 形式 + 新车 7 字节形式（目标值对 + 四个轮胎压力）；7 字节列顺序 FL/FR/RL/RR 经 @nobless 2024 Model Y 车机胎压屏照片确认（一辆车确认）。"
+ },
+ {
+  "id": "S59",
+  "name": "hypery11/flipper-tesla-fsd（v2.17-beta.2，转向角纠错）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x129 转向角字节纠错，旧解码误读 CRC/计数器字节为角度（读出 819–1228°），已按 DBC 字节修正并仅在车端标记有效时使用；EPAS-faithful nag 方向选择受此影响；@danpadure/@nobless 黑盒记录，PR #258。"
+ },
+ {
+  "id": "S60",
+  "name": "hypery11/flipper-tesla-fsd（v2.17-beta.3，电池包 SOC 取值统一）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.3",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x292 电池包 SOC，该帧同时携带最小单体 SOC 与 UI SOC；两端 App 现统一采用 UI SOC（同帧 81.8% vs 82.9% 实车比对）；PR #260，#211 帧。"
+ },
+ {
+  "id": "S61",
+  "name": "hypery11/flipper-tesla-fsd（v2.17-beta.2，车端 SOC/电池温度负结果）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/releases/tag/v2.17-beta.2",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x33A 车端 SOC 并列显示（解码转引 @ukinora fork，#251/#254/PR #257）；附带负结果：0x312 电池包温度在部分车型（例 Model Y）解码异常（-50~8°C），不可信读数已隐藏。"
+ },
+ {
+  "id": "S62",
+  "name": "06066060606060/t2can-universal-unlock（PR #16/#17，ACA 语义修正）",
+  "type": "GitHub",
+  "url": "https://github.com/06066060606060/t2can-universal-unlock/pull/16",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "社区逆向：0x118 DI_autonomyControlActive bit50（ACA）语义修正，TACC/AP 时亦置位，非召唤专属；确认召唤须 ACA + 0x3F8 UI_selfParkRequest 锁存；Highland Model 3 EU HW4 固件 2026.26 实车确认；PR #16 已合并（2026-10-29），PR #17 开放（2026-10-30）；Juniper 待确认。"
+ },
+ {
+  "id": "S63",
+  "name": "hypery11/flipper-tesla-fsd（issue #264，0x3F8 跟随距离原始值与 Speed Override 映射）",
+  "type": "GitHub",
+  "url": "https://github.com/hypery11/flipper-tesla-fsd/issues/264",
+  "path": "—",
+  "lic": "GPL-3.0",
+  "note": "社区逆向：0x3F8 UI_accFollowDistanceSetting byte5 bits[7:5] 原始值 0–7，非屏幕档位数，屏幕↔raw 映射待钉死；默认跟随距离不驱动 profile；HW3 Speed Override 开启时 raw 1→profile 2、raw 2→profile 1、raw 3→profile 0，raw 0/4/5/6/7 不变；维护者回复，HW3；Juniper 待确认。"
+ },
+ {
+  "id": "S64",
+  "name": "talas9/tesla_can_signals（commit c62fdf2，HW2.5 APE 静态分析研究档案）",
+  "type": "GitHub",
+  "url": "https://github.com/talas9/tesla_can_signals/commit/c62fdf2",
+  "path": "—",
+  "lic": "无 LICENSE 声明",
+  "note": "实验性/低置信度：HW2.5 APE 旧镜像静态分析，7 个字段；新帧 0x3EE（1006）4 个 + 0x5D9（1497）1 个；0x399 bits0–3、0x247 bits32–38 为旧 APE 变体定义；研究标签非 OEM 名称；网络归属与 HW4 兼容性未验证。"
+ },
+ {
+  "id": "S67",
+  "name": "talas9/tesla-can-signal-db（固件派生版本化信号库）",
+  "type": "GitHub",
+  "url": "https://github.com/talas9/tesla-can-signal-db",
+  "path": "dbc/{Model3,ModelY,Bayberry}/2026.26.6.5/{VEH,CH,PARTY}.json",
+  "lic": "MIT",
+  "note": "固件 2026.26.6.5 派生，Model 3/Y + Bayberry（Juniper Premium/Performance 子集）三总线 CAN 信号共 37,772 个、592 个 CAN ID；置信度分级 validated/plausible/layout-only 已逐行标注于 desc。2026-12-23 用户确认全量入库：新增 34888 行，与现有定义一致的 2884 个信号在原行出处补记 S67，同 ID 同名布局不同的 537 个版本并存并标注差异（CP_coverClosed 的 CP_status 定义与库中一致，同为 0x25d bit63；另在 CP_loggingFast 0x75d bit23 有同名信号，已标注 ID 不一致待核）。ETH 以太网 ID 文件未收录。"
+ }
+]
