@@ -5,7 +5,9 @@ let filtered = [];
 let page = 1;
 const PAGE_SIZE = 100;
 let sortAsc = true;
-const favMap = new Map(); // rid -> {rid, addedAt}
+const favMap = new Map(); // rid(=信号永久 uid) -> {rid, addedAt, ...信号快照}
+const byUid = new Map(); // uid -> 信号行；uid 随行走，data.json 重排/插入不影响收藏
+const uidOf = (r, i) => (r.uid == null ? i : r.uid);
 
 /* ---------- IndexedDB ---------- */
 const idb = {
@@ -68,7 +70,8 @@ async function init() {
   ]);
   DATA = d; SOURCES = s;
   // 预解析每个信号的出处编号（如 S1、S2…），供出处筛选使用
-  DATA.forEach(r => {
+  DATA.forEach((r, i) => {
+    byUid.set(uidOf(r, i), r);
     r.codes = String(r.src).split('；').map(seg => seg.trim().split(/\s+/)[0]).filter(c => /^S\d+$/.test(c));
   });
   renderSourceFilter();
@@ -154,7 +157,7 @@ function applyFilters() {
   const srcCode = $('fSource').value;
 
   filtered = DATA.map((r, i) => ({ r, i })).filter(({ r, i }) => {
-    if (favOnly && !favMap.has(i)) return false;
+    if (favOnly && !favMap.has(uidOf(r, i))) return false;
     if (kw) {
       const hay = (r.sig + ' ' + (r.cn || '') + ' ' + r.msg + ' ' + r.desc + ' ' + r.unit + ' ' + r.src).toLowerCase();
       if (!hay.includes(kw)) return false;
@@ -194,10 +197,11 @@ function renderTable() {
   const slice = filtered.slice(start, start + PAGE_SIZE);
   let html = '';
   for (const { r, i } of slice) {
-    const fav = favMap.has(i);
-    html += '<tr data-rid="' + i + '">'
-      + '<td><button class="fav-btn' + (fav ? ' on' : '') + '" data-fav="' + i + '" title="' + (fav ? '取消收藏' : '收藏') + '">★</button>'
-      + ' <button class="copy-btn" data-copy="' + i + '" title="复制信号信息">⧉</button></td>'
+    const uid = uidOf(r, i);
+    const fav = favMap.has(uid);
+    html += '<tr data-rid="' + uid + '">'
+      + '<td><button class="fav-btn' + (fav ? ' on' : '') + '" data-fav="' + uid + '" title="' + (fav ? '取消收藏' : '收藏') + '">★</button>'
+      + ' <button class="copy-btn" data-copy="' + uid + '" title="复制信号信息">⧉</button></td>'
       + '<td class="canid">' + esc(r.id16) + '</td>'
       + '<td class="canid">' + esc(r.id10) + '</td>'
       + '<td class="msg-name">' + esc(r.msg) + '</td>'
@@ -210,7 +214,7 @@ function renderTable() {
       + '<td>' + esc(r.o) + '</td>'
       + '<td>' + esc(r.unit) + '</td>'
       + '<td>' + juniperTag(r.jun) + '</td>'
-      + '<td><button class="detail-btn" data-detail="' + i + '">展开</button></td>'
+      + '<td><button class="detail-btn" data-detail="' + uid + '">展开</button></td>'
       + '</tr>';
   }
   body.innerHTML = html || '<tr><td colspan="14" class="empty">没有匹配的信号</td></tr>';
@@ -244,7 +248,7 @@ function signalText(r) {
 }
 
 async function copySignal(rid, btn) {
-  const text = signalText(DATA[rid]);
+  const text = signalText(byUid.get(rid));
   let ok = false;
   try {
     await navigator.clipboard.writeText(text);
@@ -273,7 +277,7 @@ function toggleDetail(btn) {
   const rid = parseInt(btn.dataset.detail, 10);
   const next = tr.nextElementSibling;
   if (next && next.classList.contains('detail-row')) { next.remove(); btn.textContent = '展开'; return; }
-  const r = DATA[rid];
+  const r = byUid.get(rid);
   const item = (label, val, pre) =>
     '<div class="d-item"><b>' + label + '</b><div class="' + (pre ? 'pre' : '') + '">' + (esc(val) || '–') + '</div></div>';
   const dr = document.createElement('tr');
@@ -297,7 +301,7 @@ async function toggleFav(rid) {
     favMap.delete(rid);
     try { await idb.del(rid); } catch (e) {}
   } else {
-    const r = DATA[rid];
+    const r = byUid.get(rid);
     const rec = { rid, addedAt: new Date().toISOString(), ...r };
     favMap.set(rid, rec);
     try { await idb.put(rec); } catch (e) {}
